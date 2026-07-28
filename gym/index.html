@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitron Fitness Club — Barabanki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0D10;
+    --bg-elev: #12171C;
+    --bg-elev-2: #171D23;
+    --ice: #6FE9FF;
+    --ice-dim: #2C6E78;
+    --ember: #FF5A36;
+    --ember-dim: #7A3625;
+    --text: #EDF2F4;
+    --text-muted: #8A97A0;
+    --text-faint: #56626B;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.14);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ambient plasma glow */
+  .glow-field{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(600px 400px at 15% 10%, rgba(111,233,255,0.07), transparent 60%),
+      radial-gradient(500px 500px at 90% 30%, rgba(255,90,54,0.05), transparent 60%),
+      radial-gradient(700px 500px at 50% 90%, rgba(111,233,255,0.05), transparent 60%);
+  }
+
+  .wrap{ position:relative; z-index:1; }
+
+  ::selection{ background: var(--ice); color: #04141A; }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .container{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ NAV ============ */
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(10,13,16,0.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 18px 32px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Anton', sans-serif;
+    letter-spacing: 0.03em;
+    font-size: 20px;
+  }
+  .brand-dot{
+    width:9px; height:9px; border-radius:50%;
+    background: var(--ice);
+    box-shadow: 0 0 12px 2px var(--ice);
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.55; transform:scale(0.8); }
+  }
+  .nav-links{ display:flex; gap: 34px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  .nav-links a{ transition: color 0.2s ease; position:relative; }
+  .nav-links a:hover{ color: var(--ice); }
+  .nav-cta{
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    transition: all 0.25s ease;
+  }
+  .nav-cta:hover{ border-color: var(--ice); box-shadow: 0 0 20px -6px var(--ice); }
+  .nav-mobile-hide{ display:flex; }
+  @media (max-width: 760px){ .nav-mobile-hide{ display:none; } }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding: 100px 32px 70px;
+    max-width: 1180px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 900px){ .hero{ grid-template-columns: 1fr; padding-top: 60px; } }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ice);
+    margin-bottom: 22px;
+    opacity:0;
+    animation: rise 0.7s ease 0.1s forwards;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 26px; height:1px;
+    background: var(--ice);
+  }
+
+  .headline{
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 92px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    overflow: hidden;
+  }
+  .headline .line{ display:block; overflow:hidden; }
+  .headline span{
+    display:inline-block;
+    transform: translateY(110%);
+    animation: rise-hard 0.85s cubic-bezier(.16,.9,.28,1) forwards;
+  }
+  .headline .accent{ color: var(--ice); text-shadow: 0 0 30px rgba(111,233,255,0.35); }
+
+  @keyframes rise-hard{ to{ transform: translateY(0); } }
+  @keyframes rise{ from{ opacity:0; transform: translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+
+  .devanagari{
+    font-size: 15px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    margin-top: 14px;
+    opacity: 0;
+    animation: rise 0.7s ease 0.9s forwards;
+  }
+
+  .tagline{
+    margin-top: 26px;
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 460px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: rise 0.7s ease 1.05s forwards;
+  }
+
+  .hero-actions{
+    margin-top: 34px;
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: rise 0.7s ease 1.2s forwards;
+  }
+  .btn{
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 15px 26px;
+    border-radius: 2px;
+    display:inline-flex;
+    align-items:center;
+    gap: 10px;
+    transition: all 0.25s ease;
+    font-weight: 600;
+  }
+  .btn-primary{
+    background: var(--ice);
+    color: #04141A;
+  }
+  .btn-primary:hover{ box-shadow: 0 0 30px -4px var(--ice); transform: translateY(-2px); }
+  .btn-ghost{
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+  }
+  .btn-ghost:hover{ border-color: var(--ember); color: var(--ember); }
+
+  .hero-meta{
+    margin-top: 40px;
+    display:flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: rise 0.7s ease 1.35s forwards;
+  }
+  .meta-item{ display:flex; flex-direction:column; gap:4px; }
+  .meta-value{ font-family:'JetBrains Mono', monospace; font-size: 22px; color: var(--ice); }
+  .meta-label{ font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+
+  /* ============ GAUGE (signature) ============ */
+  .gauge-card{
+    background: linear-gradient(180deg, var(--bg-elev), var(--bg-elev-2));
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 30px;
+    opacity: 0;
+    animation: rise 0.9s ease 0.5s forwards;
+  }
+  .gauge-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 6px;
+  }
+  .gauge-title{ font-size: 13px; text-transform:uppercase; letter-spacing:0.08em; color: var(--text-muted); }
+  .gauge-status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ice);
+  }
+  .gauge-status .live-dot{
+    width:7px;height:7px;border-radius:50%;
+    background: var(--ice);
+    box-shadow: 0 0 8px 1px var(--ice);
+    animation: pulse-dot 1.8s ease-in-out infinite;
+  }
+
+  .gauge-svg-wrap{ display:flex; justify-content:center; padding: 10px 0 4px; }
+
+  .gauge-reading{
+    text-align:center;
+    margin-top: -6px;
+  }
+  .gauge-reading .val{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 34px;
+    color: var(--text);
+  }
+  .gauge-reading .cap{
+    font-size: 11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color: var(--text-faint);
+    margin-top: 2px;
+  }
+
+  .gauge-bars{
+    display:flex;
+    align-items:flex-end;
+    gap: 5px;
+    height: 44px;
+    margin-top: 24px;
+    padding: 0 4px;
+  }
+  .gauge-bars .bar{
+    flex:1;
+    background: var(--ice-dim);
+    border-radius: 1px 1px 0 0;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: bar-rise 0.7s ease forwards;
+  }
+  .gauge-bars .bar.now{ background: var(--ice); box-shadow: 0 0 10px -1px var(--ice); }
+  @keyframes bar-rise{ to{ transform: scaleY(1); } }
+  .gauge-hours{
+    display:flex;
+    justify-content:space-between;
+    margin-top: 8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-faint);
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  .section{ padding: 90px 32px; max-width: 1180px; margin: 0 auto; }
+  .section-head{ margin-bottom: 54px; max-width: 620px; }
+  .section-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 14px;
+    display:block;
+  }
+  .section-title{
+    font-family:'Anton', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .section-sub{ margin-top: 16px; color: var(--text-muted); font-size: 15px; line-height:1.7; }
+
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* ============ AMENITIES ============ */
+  .amenities-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 900px){ .amenities-grid{ grid-template-columns: repeat(2,1fr); } }
+  .amenity{
+    background: var(--bg);
+    padding: 34px 26px;
+    transition: background 0.3s ease;
+  }
+  .amenity:hover{ background: var(--bg-elev); }
+  .amenity-icon{ margin-bottom: 20px; color: var(--ice); }
+  .amenity-icon svg{ width:28px; height:28px; }
+  .amenity-title{ font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .amenity-desc{ font-size: 13.5px; color: var(--text-muted); line-height:1.6; }
+
+  /* ============ GALLERY (3D) ============ */
+  .gallery-band{ background: var(--bg-elev); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; }
+
+  .gallery-layout{
+    display:grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    align-items:center;
+  }
+  @media (max-width: 900px){ .gallery-layout{ grid-template-columns: 1fr; } }
+
+  /* rotating 3D dumbbell */
+  .dumbbell-stage{
+    perspective: 900px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height: 300px;
+  }
+  .dumbbell{
+    position: relative;
+    width: 200px;
+    height: 60px;
+    transform-style: preserve-3d;
+    animation: spin3d 9s linear infinite;
+  }
+  @keyframes spin3d{ from{ transform: rotateY(0deg) rotateX(8deg);} to{ transform: rotateY(360deg) rotateX(8deg);} }
+
+  .db-bar{
+    position:absolute; left:50%; top:50%;
+    width: 120px; height: 14px;
+    margin: -7px 0 0 -60px;
+    background: linear-gradient(180deg, #3A444B, #1B2126);
+    border-radius: 3px;
+    transform-style:preserve-3d;
+  }
+  .db-bar::before, .db-bar::after{
+    content:"";
+    position:absolute; top:-3px;
+    width: 8px; height: 20px;
+    background: #14181C;
+    border: 1px solid #2C363D;
+  }
+  .db-bar::before{ left: -4px; }
+  .db-bar::after{ right: -4px; }
+
+  .db-plate{
+    position:absolute; top:50%; left:50%;
+    width: 78px; height: 78px;
+    margin: -39px 0 0 -39px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #1E262C, #0C1013 70%);
+    border: 3px solid var(--ice-dim);
+    box-shadow: 0 0 24px -4px rgba(111,233,255,0.35), inset 0 0 12px rgba(0,0,0,0.6);
+  }
+  .db-plate.left{ transform: translateX(-95px) rotateY(90deg); }
+  .db-plate.right{ transform: translateX(95px) rotateY(90deg); }
+  .db-plate.left-b{ transform: translateX(-95px) translateZ(-16px) rotateY(90deg); opacity:0.85; }
+  .db-plate.right-b{ transform: translateX(95px) translateZ(-16px) rotateY(90deg); opacity:0.85; }
+
+  .db-shadow{
+    position:absolute;
+    bottom: -60px; left:50%;
+    width: 220px; height: 26px;
+    margin-left: -110px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.55), transparent 70%);
+    animation: shadow-pulse 9s linear infinite;
+  }
+  @keyframes shadow-pulse{ 0%,100%{ transform: scaleX(1);} 50%{ transform: scaleX(0.82);} }
+
+  .gallery-copy{ max-width: 420px; }
+
+  /* tilt photo cards */
+  .tilt-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .tilt-card{
+    position: relative;
+    aspect-ratio: 4/3;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: #0C1013;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .tilt-card:hover{ box-shadow: 0 20px 40px -14px rgba(0,0,0,0.6), 0 0 30px -10px rgba(111,233,255,0.25); }
+  .tilt-card svg, .tilt-card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .tilt-card img{ filter: saturate(0.92) contrast(1.05); }
+  .tilt-card::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, transparent 55%, rgba(6,8,10,0.75));
+    pointer-events:none;
+  }
+  .tilt-card .tilt-shine{
+    position:absolute; inset:0;
+    background: linear-gradient(115deg, rgba(255,255,255,0.14), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events:none;
+  }
+  .tilt-card:hover .tilt-shine{ opacity:1; }
+  .tilt-label{
+    position:absolute; left:14px; bottom:12px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: rgba(10,13,16,0.55);
+    padding: 5px 9px;
+    border-radius: 2px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ============ MASCOTS ============ */
+  .mascot-band{ padding-top: 90px; }
+  .mascot-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  @media (max-width: 800px){ .mascot-grid{ grid-template-columns: 1fr; } }
+
+  .mascot-card{
+    background: linear-gradient(180deg, var(--bg-elev), var(--bg));
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 20px 26px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .mascot-svg{ width: 100%; max-width: 240px; height: auto; margin: 6px auto 4px; display:block; }
+
+  /* boxer animation: punching arm jabs forward, torso counter-rotates */
+  .mascot-boxer{ transform-origin: 150px 220px; animation: boxer-bob 2.6s ease-in-out infinite; }
+  @keyframes boxer-bob{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-4px) rotate(-1.5deg); }
+  }
+  .mascot-arm-punch{ transform-origin: 210px 150px; animation: punch 1.3s cubic-bezier(.3,.6,.3,1) infinite; }
+  @keyframes punch{
+    0%, 20%{ transform: translateX(0) scale(1); }
+    38%{ transform: translateX(26px) scale(1.03); }
+    55%{ transform: translateX(0) scale(1); }
+    100%{ transform: translateX(0) scale(1); }
+  }
+  .mascot-arm-back{ animation: arm-sway 2.6s ease-in-out infinite; transform-origin: 96 176px; }
+  @keyframes arm-sway{ 0%,100%{ transform: rotate(0deg); } 50%{ transform: rotate(4deg); } }
+  .mascot-speedlines{ animation: speed-flicker 1.3s steps(2) infinite; }
+  @keyframes speed-flicker{ 0%,100%{ opacity:0.5; } 50%{ opacity:0.1; } }
+
+  /* lifter animation: barbell + torso rise and fall like a press */
+  .mascot-lifter{ transform-origin: 150px 260px; }
+  .mascot-barbell{ transform-origin: 150px 76px; animation: press 2.4s ease-in-out infinite; }
+  @keyframes press{
+    0%,100%{ transform: translateY(0); }
+    45%{ transform: translateY(-22px); }
+    60%{ transform: translateY(-22px); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .mascot-boxer, .mascot-arm-punch, .mascot-arm-back, .mascot-speedlines, .mascot-barbell{ animation: none !important; }
+  }
+
+  .mascot-caption{ margin-top: 12px; }
+  .mascot-title{ font-family:'JetBrains Mono', monospace; font-size: 13px; letter-spacing:0.06em; text-transform:uppercase; color: var(--ice); margin-bottom: 8px; }
+  .mascot-desc{ font-size: 13.5px; color: var(--text-muted); line-height:1.6; max-width: 300px; margin: 0 auto; }
+
+  /* ============ REVIEWS ============ */
+  .reviews-band{ background: var(--bg-elev); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .rating-row{
+    display:flex;
+    align-items:baseline;
+    gap: 18px;
+    margin-bottom: 44px;
+    flex-wrap:wrap;
+  }
+  .rating-number{ font-family:'Anton', sans-serif; font-size: 64px; color: var(--ice); }
+  .rating-stars{ color: var(--ember); font-size: 18px; letter-spacing: 3px; }
+  .rating-count{ font-family:'JetBrains Mono', monospace; color: var(--text-muted); font-size: 13px; }
+
+  .review-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 900px){ .review-grid{ grid-template-columns: 1fr; } }
+  .review-card{
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 26px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .review-card:hover{ transform: translateY(-4px); border-color: var(--ice-dim); }
+  .review-stars{ color: var(--ember); font-size: 13px; margin-bottom: 14px; letter-spacing:2px; }
+  .review-text{ font-size: 14.5px; line-height: 1.65; color: var(--text); margin-bottom: 20px; }
+  .review-foot{ display:flex; justify-content:space-between; align-items:center; font-size: 12px; color: var(--text-faint); }
+  .review-name{ font-weight:600; color: var(--text-muted); }
+
+  /* ============ LOCATION ============ */
+  .location-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items:center;
+  }
+  @media (max-width: 900px){ .location-grid{ grid-template-columns: 1fr; } }
+
+  .map-card{
+    aspect-ratio: 4/3;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-elev);
+    position: relative;
+    overflow:hidden;
+  }
+  .map-card svg{ width:100%; height:100%; }
+
+  .info-list{ display:flex; flex-direction:column; gap: 22px; }
+  .info-row{ display:flex; gap: 16px; align-items:flex-start; }
+  .info-icon{ color: var(--ice); flex-shrink:0; margin-top:2px; }
+  .info-label{ font-size: 11px; letter-spacing:0.1em; text-transform:uppercase; color: var(--text-faint); margin-bottom: 5px; }
+  .info-value{ font-size: 15px; color: var(--text); line-height:1.6; }
+  .info-value.mono{ font-family:'JetBrains Mono', monospace; }
+
+  /* ============ FOOTER CTA ============ */
+  .footer-cta{
+    text-align:center;
+    padding: 110px 32px;
+    position: relative;
+  }
+  .footer-cta::before{
+    content:"";
+    position:absolute;
+    top:0; left:50%; transform:translateX(-50%);
+    width: 1px; height: 60px;
+    background: linear-gradient(var(--ice), transparent);
+  }
+  .footer-title{
+    font-family:'Anton', sans-serif;
+    font-size: clamp(32px, 6vw, 58px);
+    text-transform:uppercase;
+    line-height:1.05;
+    margin-bottom: 24px;
+  }
+  .footer-title .accent{ color: var(--ice); }
+  .footer-sub{ color: var(--text-muted); max-width: 460px; margin: 0 auto 36px; font-size: 15px; }
+  .footer-actions{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 30px 32px;
+  }
+  .footer-bottom{
+    max-width:1180px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size: 12px; color: var(--text-faint); flex-wrap:wrap; gap: 10px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    .headline span{ transform: translateY(0); }
+    .eyebrow, .devanagari, .tagline, .hero-actions, .hero-meta, .gauge-card{ opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-field"></div>
+
+<div class="wrap">
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span>NITRON</div>
+      <div class="nav-links nav-mobile-hide">
+        <a href="#gauge">Status</a>
+        <a href="#train">Train</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Location</a>
+      </div>
+      <a class="nav-cta" href="tel:07607413449">Call gym</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Gym · Lakhpedabagh, Barabanki</div>
+      <h1 class="headline">
+        <span class="line"><span style="animation-delay:.15s">NITRON</span></span>
+        <span class="line"><span class="accent" style="animation-delay:.28s">FITNESS</span></span>
+        <span class="line"><span style="animation-delay:.41s">CLUB</span></span>
+      </h1>
+      <div class="devanagari">नाइट्रों फिटनेस क्लब — Shri Ram Complex, 1st Floor</div>
+      <p class="tagline">Cold focus in, hard output out. A floor of well-kept machines, trainers who stay close, and Zumba sessions that keep the energy up — three minutes from Pancham Das Kuti.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#location">Get directions</a>
+        <a class="btn btn-ghost" href="tel:07607413449">Call 076074 13449</a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><span class="meta-value">4.8</span><span class="meta-label">Rating</span></div>
+        <div class="meta-item"><span class="meta-value">79</span><span class="meta-label">Reviews</span></div>
+        <div class="meta-item"><span class="meta-value">11 PM</span><span class="meta-label">Closes today</span></div>
+      </div>
+    </div>
+
+    <div class="gauge-card" id="gauge">
+      <div class="gauge-head">
+        <span class="gauge-title">Floor pressure — Today</span>
+        <span class="gauge-status"><span class="live-dot"></span>LIVE</span>
+      </div>
+      <div class="gauge-svg-wrap">
+        <svg viewBox="0 0 220 140" width="240">
+          <defs>
+            <linearGradient id="needleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6FE9FF"/>
+              <stop offset="100%" stop-color="#FF5A36"/>
+            </linearGradient>
+          </defs>
+          <!-- arc track -->
+          <path d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="#232B31" stroke-width="10" stroke-linecap="round"/>
+          <path id="arcActive" d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="url(#needleGrad)" stroke-width="10" stroke-linecap="round"
+                stroke-dasharray="283" stroke-dashoffset="283">
+            <animate attributeName="stroke-dashoffset" from="283" to="198" dur="1.4s" fill="freeze" begin="0.3s" calcMode="spline" keySplines="0.16 0.9 0.28 1"/>
+          </path>
+          <!-- ticks -->
+          <g stroke="#3A444B" stroke-width="2">
+            <line x1="20" y1="120" x2="28" y2="112"/>
+            <line x1="47" y1="66" x2="54" y2="72"/>
+            <line x1="110" y1="32" x2="110" y2="42"/>
+            <line x1="173" y1="66" x2="166" y2="72"/>
+            <line x1="200" y1="120" x2="192" y2="112"/>
+          </g>
+          <!-- needle -->
+          <g id="needle" style="transform-origin: 110px 120px; transform: rotate(-90deg);">
+            <line x1="110" y1="120" x2="110" y2="48" stroke="#EDF2F4" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="110" cy="120" r="6" fill="#EDF2F4"/>
+            <circle cx="110" cy="120" r="2.5" fill="#0A0D10"/>
+          </g>
+          <animateTransform xlink:href="#needle" attributeName="transform" type="rotate"
+            from="-90 110 120" to="-38 110 120" dur="1.4s" begin="0.3s" fill="freeze"
+            calcMode="spline" keySplines="0.16 0.9 0.28 1" additive="sum"/>
+        </svg>
+      </div>
+      <div class="gauge-reading">
+        <div class="val mono">NOT TOO BUSY</div>
+        <div class="cap">Tuesdays, live reading</div>
+      </div>
+      <div class="gauge-bars" id="gaugeBars"></div>
+      <div class="gauge-hours"><span>6A</span><span>9A</span><span>12P</span><span>3P</span><span>6P</span><span>9P</span></div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section class="section" id="train">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">On the floor</span>
+      <h2 class="section-title">Built for the work, not the selfie</h2>
+      <p class="section-sub">Members keep coming back to the same four things — the equipment, the coaching, the classes, and a floor that's actually kept clean.</p>
+    </div>
+    <div class="amenities-grid reveal">
+      <div class="amenity">
+        <div class="amenity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M6 8v8M18 8v8M2 10v4M22 10v4"/></svg></div>
+        <div class="amenity-title">Top-tier equipment</div>
+        <div class="amenity-desc">Well-maintained machines across the floor, kept in working order rather than left to rust in a corner.</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
+        <div class="amenity-title">Trainers who stay close</div>
+        <div class="amenity-desc">Coaches who correct form and check in through the session, for first-timers and lifters alike.</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M4 8l8-4 8 4M4 16l8 4 8-4"/></svg></div>
+        <div class="amenity-title">Zumba on the schedule</div>
+        <div class="amenity-desc">Regular Zumba sessions bring a livelier, music-driven pace to the training week.</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l4-8h10l4 8-9 9-9-9z"/></svg></div>
+        <div class="amenity-title">Clean, hygienic space</div>
+        <div class="amenity-desc">A floor and locker area that's maintained daily — one of the most repeated notes from members.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-band" id="gallery">
+    <div class="section">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Inside the club</span>
+        <h2 class="section-title">A look at the floor</h2>
+        <p class="section-sub">Tilt-ready photos of the space — swap in your own shots any time and they'll drop into the same frames.</p>
+      </div>
+
+      <div class="gallery-layout reveal">
+        <div class="dumbbell-stage">
+          <div class="dumbbell">
+            <div class="db-shadow"></div>
+            <div class="db-plate left-b"></div>
+            <div class="db-plate right-b"></div>
+            <div class="db-bar"></div>
+            <div class="db-plate left"></div>
+            <div class="db-plate right"></div>
+          </div>
+        </div>
+
+        <div class="tilt-grid">
+          <div class="tilt-card" data-tilt>
+            <img src="https://images.pexels.com/photos/31012863/pexels-photo-31012863.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dumbbell rack in a modern gym" loading="lazy">
+            <div class="tilt-shine"></div>
+            <span class="tilt-label">Weight floor</span>
+          </div>
+
+          <div class="tilt-card" data-tilt>
+            <img src="https://images.pexels.com/photos/12086690/pexels-photo-12086690.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Group dance fitness session" loading="lazy">
+            <div class="tilt-shine"></div>
+            <span class="tilt-label">Zumba session</span>
+          </div>
+
+          <div class="tilt-card" data-tilt>
+            <img src="https://images.pexels.com/photos/6551189/pexels-photo-6551189.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Trainer coaching a client with boxing gloves" loading="lazy">
+            <div class="tilt-shine"></div>
+            <span class="tilt-label">Coaching in session</span>
+          </div>
+
+          <div class="tilt-card" data-tilt>
+            <img src="https://images.pexels.com/photos/35469930/pexels-photo-35469930.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Barbell plate close-up in modern gym" loading="lazy">
+            <div class="tilt-shine"></div>
+            <span class="tilt-label">Free weights</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASCOTS -->
+  <section class="section mascot-band" id="energy">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">The house style</span>
+      <h2 class="section-title">Two speeds. One floor.</h2>
+      <p class="section-sub">One corner throws hands, the other grinds under the bar. Nitron runs on both.</p>
+    </div>
+    <div class="mascot-grid reveal">
+      <div class="mascot-card">
+        <svg viewBox="0 0 300 340" class="mascot-svg">
+          <ellipse cx="150" cy="320" rx="90" ry="14" fill="#000" opacity="0.35"/>
+          <g class="mascot-speedlines" stroke="#FF5A36" stroke-width="3" opacity="0.5">
+            <line x1="10" y1="120" x2="60" y2="112"/>
+            <line x1="6" y1="150" x2="58" y2="148"/>
+            <line x1="14" y1="180" x2="62" y2="176"/>
+          </g>
+          <g class="mascot-boxer">
+            <path d="M120 95 q30 -22 60 0 q10 20 -4 38 q-26 16 -52 0 q-14 -18 -4 -38 z" fill="#F2C9A0"/>
+            <path d="M112 82 q38 -30 76 0 q4 -22 -14 -32 q-24 -14 -48 0 q-18 10 -14 32 z" fill="#181C21"/>
+            <path d="M104 70 l14 -20 M196 70 l-14 -20 M150 52 l0 -18" stroke="#181C21" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="134" cy="108" r="4.5" fill="#181C21"/>
+            <circle cx="166" cy="108" r="4.5" fill="#181C21"/>
+            <path d="M136 124 q14 8 28 0" stroke="#181C21" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M110 140 q40 26 80 0 l14 60 q-54 26 -108 0 z" fill="#6FE9FF"/>
+            <path d="M96 150 q-46 8 -60 46 q26 20 48 6 q10 -24 12 -52 z" fill="#6FE9FF" class="mascot-arm-back"/>
+            <g class="mascot-arm-punch">
+              <path d="M204 150 q60 4 92 -18 q6 30 -16 44 q-40 14 -76 4 z" fill="#6FE9FF"/>
+              <circle cx="290" cy="128" r="24" fill="#FF5A36"/>
+              <circle cx="290" cy="128" r="24" fill="none" stroke="#C43F22" stroke-width="3"/>
+            </g>
+            <circle cx="96" cy="182" r="22" fill="#FF5A36"/>
+            <circle cx="96" cy="182" r="22" fill="none" stroke="#C43F22" stroke-width="3"/>
+            <path d="M118 196 q46 30 92 0 l-8 92 q-38 16 -76 0 z" fill="#12171C"/>
+            <path d="M122 288 l-10 40 M178 288 l10 40" stroke="#12171C" stroke-width="16" stroke-linecap="round"/>
+            <ellipse cx="108" cy="332" rx="16" ry="8" fill="#0A0D10"/>
+            <ellipse cx="192" cy="332" rx="16" ry="8" fill="#0A0D10"/>
+          </g>
+        </svg>
+        <div class="mascot-caption">
+          <div class="mascot-title">Corner One — Impact</div>
+          <div class="mascot-desc">Boxing-style conditioning: pads, bags, and footwork drills that turn a workout into a fight camp.</div>
+        </div>
+      </div>
+
+      <div class="mascot-card">
+        <svg viewBox="0 0 300 340" class="mascot-svg">
+          <ellipse cx="150" cy="320" rx="90" ry="14" fill="#000" opacity="0.35"/>
+          <g class="mascot-lifter">
+            <path d="M120 100 q30 -22 60 0 q10 20 -4 38 q-26 16 -52 0 q-14 -18 -4 -38 z" fill="#F2C9A0"/>
+            <path d="M110 92 q40 -34 80 0 q0 -24 -18 -34 q-22 -12 -44 0 q-18 10 -18 34 z" fill="#20272D"/>
+            <circle cx="134" cy="112" r="4.5" fill="#181C21"/>
+            <circle cx="166" cy="112" r="4.5" fill="#181C21"/>
+            <path d="M138 128 q12 6 24 0" stroke="#181C21" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <g class="mascot-barbell">
+              <rect x="60" y="70" width="180" height="12" rx="4" fill="#3A444B"/>
+              <rect x="46" y="58" width="20" height="36" rx="3" fill="#6FE9FF"/>
+              <rect x="234" y="58" width="20" height="36" rx="3" fill="#FF5A36"/>
+              <path d="M108 82 q42 30 84 0" stroke="#12171C" stroke-width="18" fill="none" stroke-linecap="round"/>
+            </g>
+            <path d="M112 150 q38 24 76 0 l14 58 q-52 24 -104 0 z" fill="#6FE9FF"/>
+            <path d="M118 208 q34 14 64 0 l-6 84 q-26 14 -52 0 z" fill="#12171C"/>
+            <path d="M120 292 l-8 38 M180 292 l8 38" stroke="#12171C" stroke-width="16" stroke-linecap="round"/>
+            <ellipse cx="108" cy="330" rx="16" ry="8" fill="#0A0D10"/>
+            <ellipse cx="192" cy="330" rx="16" ry="8" fill="#0A0D10"/>
+          </g>
+        </svg>
+        <div class="mascot-caption">
+          <div class="mascot-title">Corner Two — Load</div>
+          <div class="mascot-desc">Strength blocks on the barbell: squat, press, and pull, coached one rep at a time.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-band" id="reviews">
+    <div class="section">
+      <div class="rating-row reveal">
+        <span class="rating-number">4.8</span>
+        <div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-count">79 GOOGLE REVIEWS</div>
+        </div>
+      </div>
+      <div class="review-grid reveal">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Calls out a clean, hygienic setup with trainers always on hand, and adds that the Zumba sessions are lively and well run.</p>
+          <div class="review-foot"><span class="review-name">Sadhana Verma</span><span>3 weeks ago</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Rates the gym highly overall, singling out the atmosphere and calling the trainers professional and reliable throughout.</p>
+          <div class="review-foot"><span class="review-name">Sameer Awasthi</span><span>3 months ago</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Describes it as the best in town, pointing to well-kept equipment and a comfortable setup that suits beginners and serious athletes alike.</p>
+          <div class="review-foot"><span class="review-name">Abhishek Srivastava</span><span>4 months ago</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="section" id="location">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Find the floor</span>
+      <h2 class="section-title">1st Floor, Shri Ram Complex</h2>
+      <p class="section-sub">Tucked above Dussehrabag, a short walk from Pancham Das Kuti in Lakhpedabagh.</p>
+    </div>
+    <div class="location-grid reveal">
+      <div class="map-card">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="300" fill="#12171C"/>
+          <g stroke="#232B31" stroke-width="2">
+            <line x1="0" y1="60" x2="400" y2="60"/>
+            <line x1="0" y1="150" x2="400" y2="150"/>
+            <line x1="0" y1="230" x2="400" y2="230"/>
+            <line x1="90" y1="0" x2="90" y2="300"/>
+            <line x1="250" y1="0" x2="250" y2="300"/>
+            <line x1="330" y1="0" x2="330" y2="300"/>
+          </g>
+          <line x1="0" y1="150" x2="400" y2="150" stroke="#3A444B" stroke-width="5"/>
+          <g>
+            <circle cx="250" cy="150" r="7" fill="none" stroke="#6FE9FF" stroke-width="2">
+              <animate attributeName="r" values="7;22;7" dur="2.6s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.8;0;0.8" dur="2.6s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="250" cy="150" r="7" fill="#6FE9FF"/>
+            <path d="M250 130 l-9 14 h18 z" fill="#FF5A36"/>
+          </g>
+          <text x="20" y="285" fill="#56626B" font-family="JetBrains Mono, monospace" font-size="11">W5CW+2R BARABANKI, UP</text>
+        </svg>
+      </div>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-value">1st Floor, Shri Ram Complex, near Pancham Das Kuti, Dussehrabag, Lakhpedabagh, Barabanki, Barel, Uttar Pradesh 225001</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div>
+            <div class="info-label">Hours today</div>
+            <div class="info-value">Open now · Closes 11 PM</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2z"/></svg></div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value mono">076074 13449</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <div>
+            <div class="info-label">Plus code</div>
+            <div class="info-value mono">W5CW+2R Barabanki, Uttar Pradesh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta reveal">
+    <h2 class="footer-title">Come see the <span class="accent">floor</span>.</h2>
+    <p class="footer-sub">Open daily until 11 PM at Shri Ram Complex, Lakhpedabagh. Walk in, or call ahead to ask about a Zumba slot.</p>
+    <div class="footer-actions">
+      <a class="btn btn-primary" href="tel:07607413449">Call 076074 13449</a>
+      <a class="btn btn-ghost" href="#location">View address</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-bottom">
+      <span>NITRON FITNESS CLUB · नाइट्रों फिटनेस क्लब</span>
+      <span>Lakhpedabagh, Barabanki, UP 225001</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // popular-times style bars, "now" highlighted
+  const hours = [12,18,30,45,60,72,58,40,25,15,8,5];
+  const nowIdx = 5;
+  const barsWrap = document.getElementById('gaugeBars');
+  hours.forEach((h, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar' + (i === nowIdx ? ' now' : '');
+    bar.style.height = Math.max(h, 6) + '%';
+    bar.style.animationDelay = (0.5 + i * 0.05) + 's';
+    barsWrap.appendChild(bar);
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 3D tilt on gallery cards
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced) {
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      const strength = 10;
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-y * strength).toFixed(2)}deg) rotateY(${(x * strength).toFixed(2)}deg) scale3d(1.02,1.02,1.02)`;
+        card.querySelector('.tilt-shine').style.background =
+          `radial-gradient(circle at ${(x+0.5)*100}% ${(y+0.5)*100}%, rgba(255,255,255,0.18), transparent 55%)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
